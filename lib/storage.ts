@@ -3,8 +3,7 @@ import "server-only";
 import { getEnv } from "@/lib/db";
 
 /**
- * Media storage on Cloudflare R2 (replaces the Supabase Storage `midia`
- * bucket). Uses the shared `junowoz-bucket` (already provisioned for other
+ * Media storage on Cloudflare R2. Uses the shared `junowoz-bucket` (already provisioned for other
  * projects, see ~/code/toolbox/shared_docs/operations/STACK.md) under the
  * `inovatech/` key prefix, so no new cloud resource is created by this app.
  *

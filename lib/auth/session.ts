@@ -7,8 +7,7 @@ import { getDb, schema } from "@/lib/db";
 import { SESSION_COOKIE } from "./constants";
 
 /**
- * Cookie-based sessions (replaces Supabase Auth's session cookies) for the
- * small admin allowlist. The cookie holds only an opaque session id; the
+ * Cookie-based sessions for the small admin allowlist. The cookie holds only an opaque session id; the
  * session row (with its expiry) lives in D1, checked on every privileged read.
  */
 

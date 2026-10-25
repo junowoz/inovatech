@@ -96,12 +96,12 @@ _legacy/                   código antigo (Pages Router) só para referência �
 
 Tabelas: `project`, `member`, lookups `year`, `semester`, `course`, `tech`,
   `industry` (cada `{ id, name }`), e auth própria: `adminUser` (toda linha é um
-  admin — substitui a allowlist `admins` do Supabase), `adminSession` e
+  admin), `adminSession` e
   `loginAttempt` (limite de tentativas por conta). Mídia:
-prefixo R2 `inovatech/` (substitui o bucket Supabase `midia`).
+prefixo R2 `inovatech/`.
 
 **Convenções herdadas (preservar para compatibilidade com dados existentes,
-migrados do Supabase — ver README §"Migração de dados"):**
+já existentes no D1):**
 
 - `project.logoImg` / `teamImg` / `productImg` são **strings JSON** no formato
   `{"path": string[]}`. Use `serializeImagePaths()` / `parseImagePaths()` /

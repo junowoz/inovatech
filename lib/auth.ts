@@ -15,7 +15,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
 
 /**
  * Every row in `adminUser` is an admin — there is no separate role table
- * (the old Supabase `admins` allowlist collapses into the user table itself).
+ * (there is no separate allowlist table; the user table itself is the admin list).
  */
 export async function isCurrentUserAdmin(): Promise<boolean> {
   const user = await getCurrentUser();

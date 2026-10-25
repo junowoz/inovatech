@@ -83,39 +83,13 @@ Os recursos de dados de produção já estão preparados na conta **Juno Woz**:
 - Defina `PNPM_VERSION=10.33.2` no ambiente de build para coincidir com o
   `packageManager` do projeto. `NEXT_PUBLIC_GA_ID` é opcional.
 
-### Migração de dados (Supabase → D1/R2)
+### Dados
 
-O export privado foi preparado em 27/09/2026, validado em um D1 local isolado e
-importado para o D1 remoto:
-65 projetos, 250 registros de membros (incluindo 22 sem projeto atual),
-49 registros de lookups e um administrador. As 317 imagens do bucket Supabase
-`midia` foram copiadas para `junowoz-bucket/inovatech/`; 281 são referenciadas
-pelos projetos. A listagem remota confirmou 317 objetos, nenhum caminho extra
-ou ausente, tamanhos iguais e MD5/ETag igual para todos. As sete tabelas
-migradas foram comparadas campo a campo ao export, sem divergências após a
-normalização de um caminho de imagem. O arquivo do bucket
-`files` está em `public/files/pacote-inovatec.zip`.
-No prefixo `logo/`, são 62 objetos em 62 pastas, exatamente um por pasta.
-Os outros 36 objetos sem referência atual estão em `team/` e `product/` e
-foram preservados como parte do export completo.
-
-Os exports, SQL de importação, senhas iniciais e imagens baixadas são privados
-e ficam **fora do repositório**. `scripts/prepare-supabase-import.mjs` converte
-o JSON privado para SQL D1, valida as referências de imagens e gera uma senha
-aleatória para o admin. `scripts/upload-r2-media.mjs` valida tamanho e SHA-256
-de cada imagem antes de copiá-la pelo Wrangler; seu arquivo de estado permite
-retomar uma cópia interrompida. Um nome legado com `..` foi normalizado para
-`-.` no R2 e na referência D1, pois a API Cloudflare bloqueou o nome original.
-Os dois scripts aplicam a mesma normalização se a migração for refeita.
-
-**Não execute o SQL de importação outra vez no D1 já preenchido.** A senha
-inicial do administrador está somente em
-`/tmp/inovatech-migration/admin-credentials.json` nesta VPS; coloque-a em um
-gerenciador de senhas e altere-a no painel após o primeiro acesso. Em
-2026-10-09, o operador informou que o projeto Supabase foi excluído após a
-migração para o Worker. A disponibilidade de uma cópia independente do export
-anterior ainda não foi confirmada. Revogue as chaves S3 compartilhadas e troque
-a senha Postgres expostas no chat.
+Os dados de produção estão no D1 remoto (65 projetos, 250 membros, lookups e o
+administrador) e as imagens no R2, em `junowoz-bucket/inovatech/`. O arquivo do
+pacote está em `public/files/pacote-inovatec.zip`. Não reimporte dados sobre o D1
+já preenchido. A senha do administrador fica no gerenciador de senhas; troque-a
+pelo painel.
 
 ## Scripts
 

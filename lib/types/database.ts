@@ -5,7 +5,7 @@
  *
  * Compatibility note: `logoImg` / `teamImg` / `productImg` are stored as JSON
  * *strings* of the shape `{"path": string[]}` (legacy format preserved so
- * existing rows, migrated from Supabase, keep rendering). Use the helpers in
+ * existing rows, migrated from the original database, keep rendering). Use the helpers in
  * `lib/media.ts` to read/write them.
  */
 
