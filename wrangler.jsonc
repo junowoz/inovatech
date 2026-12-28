@@ -23,7 +23,7 @@
   "r2_buckets": [
     {
       // Shared bucket already used by other projects (see
-      // ~/code/toolbox/shared_docs/operations/STACK.md) — no new bucket is
+      // guias/arquitetura/stack.md) — no new bucket is
       // created for this app. Objects live under the `inovatech/` key
       // prefix, see lib/storage.ts.
       "binding": "BUCKET",
