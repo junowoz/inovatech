@@ -4,7 +4,7 @@ import { getEnv } from "@/lib/db";
 
 /**
  * Media storage on Cloudflare R2. Uses the shared `junowoz-bucket` (already provisioned for other
- * projects, see ~/code/toolbox/shared_docs/operations/STACK.md) under the
+ * projects, see guias/arquitetura/stack.md) under the
  * `inovatech/` key prefix, so no new cloud resource is created by this app.
  *
  * There is no public bucket URL: objects are served through the app's own
